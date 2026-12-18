@@ -217,7 +217,7 @@ The bot runs on Amazon Web Services (AWS), which bills the owner of the AWS
 account every month. **If the bill is not paid, AWS suspends the account and the
 bot and this dashboard stop working.**
 
-**AWS account owner / who pays:** _(add name, and which card or account is billed)_
+**AWS account owner / who pays:** TL
 
 What it costs:
 
@@ -259,4 +259,4 @@ Ask the tech contact for any of these:
 | Nothing was posted at all | Check the bar at the top: the bot may be **PAUSED**. Press **Resume bot**. |
 | Status says **missed** | The post time passed but the threads never went up. If the bot was paused at that time, this is expected. Otherwise tell the tech contact. |
 
-**Tech contact:** _(add name and Slack handle here)_
+**Tech contact:** TBD
