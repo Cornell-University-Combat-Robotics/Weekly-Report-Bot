@@ -80,6 +80,11 @@
   input, select { width: 100%; }
   .row { display: flex; gap: .6rem; justify-content: flex-end; margin-top: 1.2rem; }
   .hint { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+  .guide summary { cursor: pointer; font-weight: 600; }
+  .guide h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 1rem 0 .3rem; }
+  .guide ul { margin: 0; padding-left: 1.2rem; }
+  .guide li { margin: .2rem 0; }
+  .guide a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -101,6 +106,35 @@
     <div><strong id="powerTitle"></strong><span id="powerDetail"></span></div>
     <button id="powerToggle" disabled></button>
   </div>
+
+  <details class="panel guide" id="guide" open hidden>
+    <summary>How to make changes</summary>
+
+    <h3>Change a week</h3>
+    <ul>
+      <li>Press <strong>Edit</strong> on an <em>upcoming</em> week, change it, press <strong>Save</strong>. The week gets an <strong>edited</strong> tag and the automatic planner will never overwrite it.</li>
+      <li>Weeks that are <em>posted</em> or <em>missed</em> cannot be edited, because a sent message cannot be un-sent.</li>
+      <li><strong>Skip a week</strong> (club event, competition): set Mode to <em>Skip</em>. <strong>Move the deadline</strong> to a weekday: set Mode to that day. All times refill.</li>
+      <li>Change the <strong>mode on its own</strong> and save first, then adjust individual times in a second save.</li>
+      <li>Only five times exist: <strong>8:00 AM, 6:00 PM, 7:00 PM, 9:00 PM and 11:00 PM</strong>. The bot wakes up only at those hours.</li>
+    </ul>
+
+    <h3>Update members</h3>
+    <ul>
+      <li>Edit the Member Info sheet first. The bot reads the tab named for the semester (e.g. <code>Spring 2027</code>) and its <strong>Slack ID</strong> and <strong>Subteam</strong> columns. <code>On Leave</code> gets no thread.</li>
+      <li>Then press <strong>Update members from sheet</strong>. It refreshes every week not yet posted. The bot also re-reads the sheet by itself every Thursday around 3 AM.</li>
+      <li>If a pop-up says the roster <strong>fell</strong> by a lot, press <strong>Cancel</strong> and check the sheet for a typo or half-finished edit. Press OK only if those people really left.</li>
+    </ul>
+
+    <h3>Pause the bot</h3>
+    <ul>
+      <li><strong>Pause bot</strong> stops every thread, reminder and ping until someone presses <strong>Resume bot</strong>. Anything due while paused is <strong>dropped, not sent later</strong>.</li>
+      <li>To drop just one week, use <strong>Skip</strong> on that week instead.</li>
+    </ul>
+
+    <p class="hint">The buttons switch on for any text in the passphrase box. If the passphrase is wrong, saving shows “invalid passphrase” and nothing changes.
+      Full guide, including what each message means: <a href="https://github.com/Cornell-University-Combat-Robotics/Weekly-Report-Bot/blob/main/docs/README.md" target="_blank" rel="noopener">guide for leads</a>.</p>
+  </details>
 
   <div class="panel">
     <dl class="meta-grid" id="meta"></dl>
@@ -246,6 +280,7 @@ function statusOf(week) {
 function render() {
   const canEdit = !!$("pass").value;
   $("syncRoster").disabled = !canEdit;
+  $("guide").hidden = !canEdit;
 
   // The switch is bot-wide, not per semester: paused means no threads, no
   // reminders and no pings whichever semester is selected above.
